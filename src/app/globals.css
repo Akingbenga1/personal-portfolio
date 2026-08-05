@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafa;
+  --foreground: #18181b;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #f4f4f5;
 }
 
 @theme inline {
@@ -12,15 +19,90 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Demo canvas motion keyframes */
+@keyframes motion-bounce-keyframes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-40px) scale(1.05);
+  }
+}
+
+@keyframes motion-pulse-keyframes {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes motion-spin-keyframes {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes motion-slide-keyframes {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(60px);
+  }
+  75% {
+    transform: translateX(-60px);
+  }
+}
+
+.motion-element {
+  animation-iteration-count: infinite;
+}
+
+.motion-bounce {
+  animation-name: motion-bounce-keyframes;
+}
+
+.motion-pulse {
+  animation-name: motion-pulse-keyframes;
+}
+
+.motion-spin {
+  animation-name: motion-spin-keyframes;
+}
+
+.motion-slide {
+  animation-name: motion-slide-keyframes;
+}
+
+.demo-canvas {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(228 228 231 / 0.4) 1px,
+    transparent 0
+  );
+  background-size: 20px 20px;
+}
+
+.dark .demo-canvas {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(63 63 70 / 0.55) 1px,
+    transparent 0
+  );
 }
