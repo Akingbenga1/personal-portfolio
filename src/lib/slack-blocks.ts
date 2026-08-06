@@ -112,6 +112,24 @@ function renderRichTextBlock(block: AnyEl): string {
   return parts.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
+type SlackTextObject = {
+  type?: string;
+  text?: string;
+};
+
+type SlackBlock = {
+  type?: string;
+  text?: SlackTextObject | string;
+  elements?: AnyEl[];
+  fields?: Array<{ type?: string; text?: string }>;
+};
+
+function textObjectValue(text: SlackTextObject | string | undefined): string {
+  if (!text) return "";
+  if (typeof text === "string") return text;
+  return text.text || "";
+}
+
 /** Build display mrkdwn from a Slack message's blocks array. */
 export function blocksToMrkdwn(blocks: unknown): string {
   if (!Array.isArray(blocks) || blocks.length === 0) return "";
@@ -119,26 +137,20 @@ export function blocksToMrkdwn(blocks: unknown): string {
   const parts: string[] = [];
 
   for (const raw of blocks) {
-    const block = raw as AnyEl & {
-      text?: { type?: string; text?: string } | string;
-    };
+    const block = raw as SlackBlock;
 
     switch (block.type) {
       case "rich_text":
-        parts.push(renderRichTextBlock(block));
+        parts.push(renderRichTextBlock(block as AnyEl));
         break;
       case "header": {
-        const t =
-          typeof block.text === "object" && block.text?.text
-            ? block.text.text
-            : undefined;
+        const t = textObjectValue(block.text);
         if (t) parts.push(`*${t}*`);
         break;
       }
       case "section": {
-        if (typeof block.text === "object" && block.text?.text) {
-          parts.push(block.text.text);
-        }
+        const sectionText = textObjectValue(block.text);
+        if (sectionText) parts.push(sectionText);
         if (block.fields?.length) {
           for (const field of block.fields) {
             if (field.text) parts.push(field.text);
