@@ -1,5 +1,5 @@
-import ColorStudioDemo from "@/components/demos/ColorStudioDemo";
 import MotionLabDemo from "@/components/demos/MotionLabDemo";
+import SlackPlaygroundDemo from "@/components/demos/SlackPlaygroundDemo";
 import WebhookBridgeDemo from "@/components/demos/WebhookBridgeDemo";
 import { hasDemo } from "@/components/demos/registry";
 
@@ -10,8 +10,8 @@ type DemoCanvasProps = {
 
 function DemoContent({ demoId }: { demoId: string }) {
   switch (demoId) {
-    case "color-studio":
-      return <ColorStudioDemo />;
+    case "slack-channel-bot":
+      return <SlackPlaygroundDemo />;
     case "webhook-bridge":
       return <WebhookBridgeDemo />;
     case "motion-lab":

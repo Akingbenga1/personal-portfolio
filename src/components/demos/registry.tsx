@@ -1,10 +1,10 @@
 import type { ComponentType } from "react";
-import ColorStudioDemo from "./ColorStudioDemo";
 import MotionLabDemo from "./MotionLabDemo";
+import SlackPlaygroundDemo from "./SlackPlaygroundDemo";
 import WebhookBridgeDemo from "./WebhookBridgeDemo";
 
 const demoRegistry: Record<string, ComponentType> = {
-  "color-studio": ColorStudioDemo,
+  "slack-channel-bot": SlackPlaygroundDemo,
   "webhook-bridge": WebhookBridgeDemo,
   "motion-lab": MotionLabDemo,
 };

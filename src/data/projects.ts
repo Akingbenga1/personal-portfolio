@@ -6,18 +6,19 @@ import type { Project } from "@/types/project";
  */
 export const projects: Project[] = [
   {
-    slug: "color-studio",
-    title: "Color Studio",
-    summary: "Interactive palette generator with live preview and export.",
+    slug: "slack-channel-bot",
+    title: "Slack Channel Bot AI Agent Automation with ClickUp Integration",
+    summary:
+      "Live playground that posts to Slack as a user, @mentions @DTC Ops Agent, and polls the thread for the agent's reply.",
     description:
-      "A creative tool for exploring color harmonies. Pick a base hue, adjust saturation and lightness, and instantly see complementary, analogous, and triadic palettes rendered on sample UI components.",
-    tags: ["React", "CSS", "Design Tools"],
+      "A portfolio showcase of an already-running Railway Slack bot (@DTC Ops Agent) with ClickUp-backed workflows. From this page you type a prompt; the Next.js server posts it into a Slack channel as a known user mentioning the bot, then polls the thread until the real agent reply appears — matching the live Socket Mode → Celery worker → Slack path without exposing tokens to the browser.",
+    tags: ["Slack", "AI Agents", "ClickUp", "Railway", "Next.js API"],
     year: "2025",
-    demoId: "color-studio",
+    demoId: "slack-channel-bot",
     highlights: [
-      "Real-time palette generation from a single base color",
-      "Live preview on buttons, cards, and typography",
-      "Copy-ready hex values for every swatch",
+      "Server-side chat.postMessage with a Slack user token (xoxp)",
+      "@DTC Ops Agent mentioned via bot member ID; thread polled for the final reply",
+      "IP rate limit: 20 asks per 20 minutes with remaining quota shown in the UI",
     ],
   },
   {
