@@ -25,31 +25,33 @@ export default function ExpandableProjectList({
         return (
           <article
             key={project.slug}
-            className="overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:border-zinc-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            className="overflow-hidden rounded-[1.25rem] border border-border bg-[var(--panel)] backdrop-blur-md transition hover:border-accent/40"
           >
             <button
               type="button"
               onClick={() => toggle(project.slug)}
-              className="flex w-full items-start gap-4 px-6 py-5 text-left"
+              className="flex w-full items-start gap-4 px-5 py-5 text-left sm:gap-5 sm:px-6"
               aria-expanded={isExpanded}
             >
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 font-mono text-sm font-semibold text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft font-mono text-sm font-semibold text-accent">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h2 className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
                     {project.title}
                   </h2>
-                  <span className="text-xs text-zinc-400">{project.year}</span>
+                  <span className="text-xs font-medium text-muted">
+                    {project.year}
+                  </span>
                 </div>
-                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {project.summary}
                 </p>
               </div>
               <svg
-                className={`mt-1 h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-200 ${
-                  isExpanded ? "rotate-180" : ""
+                className={`mt-2 h-5 w-5 shrink-0 text-muted transition-transform duration-300 ${
+                  isExpanded ? "rotate-180 text-accent" : ""
                 }`}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -65,22 +67,22 @@ export default function ExpandableProjectList({
             </button>
 
             <div
-              className={`grid transition-all duration-300 ease-in-out ${
+              className={`grid transition-all duration-300 ease-out ${
                 isExpanded
                   ? "grid-rows-[1fr] opacity-100"
                   : "grid-rows-[0fr] opacity-0"
               }`}
             >
               <div className="overflow-hidden">
-                <div className="border-t border-zinc-100 px-6 pb-5 pt-4 dark:border-zinc-800">
-                  <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                <div className="border-t border-border px-5 pb-6 pt-4 sm:px-6 sm:pl-[4.25rem]">
+                  <p className="max-w-3xl text-sm leading-relaxed text-muted">
                     {project.description}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                        className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted"
                       >
                         {tag}
                       </span>
@@ -88,7 +90,7 @@ export default function ExpandableProjectList({
                   </div>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-500"
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg transition hover:bg-accent-hover"
                   >
                     View project & demo
                     <svg

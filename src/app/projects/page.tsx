@@ -1,4 +1,6 @@
 import ExpandableProjectList from "@/components/ExpandableProjectList";
+import PageBackdrop from "@/components/PageBackdrop";
+import Reveal from "@/components/Reveal";
 import { projects } from "@/data/projects";
 import type { Metadata } from "next";
 
@@ -9,23 +11,29 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-      <div className="mb-12">
-        <p className="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-          Work
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
-          Projects
-        </h1>
-        <p className="mt-4 max-w-2xl text-zinc-600 dark:text-zinc-300">
-          A collection of AI engineering and development work — from agent
-          harnesses to interactive tools. Click any project to expand its
-          summary, then open the full page to explore the description and try
-          the live demo.
-        </p>
-      </div>
+    <div className="relative isolate min-h-[calc(100dvh-8rem)]">
+      <PageBackdrop tone="soft" />
 
-      <ExpandableProjectList projects={projects} />
+      <section className="mx-auto max-w-6xl px-6 pb-8 pt-16 sm:pt-20">
+        <div className="max-w-2xl rounded-[1.5rem] border border-border bg-[var(--panel)] p-7 backdrop-blur-md sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            Work
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+            Projects
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+            Interactive AI engineering work — expand any project, then open the
+            full page to try the live demo.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-6 pb-16 sm:pb-20">
+        <Reveal>
+          <ExpandableProjectList projects={projects} />
+        </Reveal>
+      </div>
     </div>
   );
 }
